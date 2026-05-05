@@ -1,0 +1,14 @@
+{
+  "name": "NEO AI",
+  "description": "Your calm, smart AI companion. Featuring multi-model intelligence, real-time groups, voice mode, and a student social feed.",
+  "requestFramePermissions": [
+    "camera",
+    "microphone",
+    "geolocation"
+  ],
+  "majorCapabilities": [
+    "AI-powered multi-model chat",
+    "Real-time collaboration",
+    "Voice and Image generation"
+  ]
+}

@@ -1,0 +1,95 @@
+{
+  "entities": {
+    "User": {
+      "title": "User",
+      "description": "User profile and settings",
+      "type": "object",
+      "properties": {
+        "uid": { "type": "string" },
+        "name": { "type": "string" },
+        "email": { "type": "string" },
+        "photoURL": { "type": "string" },
+        "language": { "type": "string" },
+        "theme": { "type": "string" },
+        "isBanned": { "type": "boolean" },
+        "lastLogin": { "type": "string", "format": "date-time" },
+        "aiPreferences": { "type": "array", "items": { "type": "string" } }
+      },
+      "required": ["uid", "email"]
+    },
+    "ChatSession": {
+       "title": "Chat Session",
+       "description": "A conversation session containing multiple messages",
+       "type": "object",
+        "properties": {
+          "id": { "type": "string" },
+          "userId": { "type": "string" },
+          "title": { "type": "string" },
+          "createdAt": { "type": "string", "format": "date-time" },
+          "updatedAt": { "type": "string", "format": "date-time" }
+        }
+    },
+    "Message": {
+      "title": "Message",
+      "description": "Individual chat message",
+      "type": "object",
+      "properties": {
+        "sessionId": { "type": "string" },
+        "userId": { "type": "string" },
+        "role": { "type": "string", "enum": ["user", "assistant"] },
+        "content": { "type": "string" },
+        "aiModel": { "type": "string" },
+        "timestamp": { "type": "string", "format": "date-time" },
+        "replyTo": { "type": "string" },
+        "reactions": { "type": "array", "items": { "type": "string" } }
+      }
+    },
+    "Group": {
+      "title": "Group",
+      "description": "Collaboration group",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string" },
+        "name": { "type": "string" },
+        "creatorId": { "type": "string" },
+        "inviteLink": { "type": "string" },
+        "memberCount": { "type": "number" },
+        "createdAt": { "type": "string", "format": "date-time" }
+      }
+    },
+    "GroupMessage": {
+      "title": "Group Message",
+      "description": "Message in a group",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string" },
+        "userName": { "type": "string" },
+        "content": { "type": "string" },
+        "timestamp": { "type": "string", "format": "date-time" }
+      }
+    },
+    "Post": {
+      "title": "Post",
+      "description": "Feed post",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string" },
+        "userId": { "type": "string" },
+        "userName": { "type": "string" },
+        "userPhoto": { "type": "string" },
+        "content": { "type": "string" },
+        "type": { "type": "string", "enum": ["news", "user", "ai"] },
+        "likes": { "type": "number" },
+        "timestamp": { "type": "string", "format": "date-time" }
+      }
+    }
+  },
+  "firestore": {
+    "/users/{userId}": { "schema": "User", "description": "User profiles" },
+    "/chat_sessions/{sessionId}": { "schema": "ChatSession", "description": "Conversations" },
+    "/chat_sessions/{sessionId}/messages/{messageId}": { "schema": "Message", "description": "Messages in sessions" },
+    "/groups/{groupId}": { "schema": "Group", "description": "Group info" },
+    "/groups/{groupId}/messages/{messageId}": { "schema": "GroupMessage", "description": "Group messages" },
+    "/posts/{postId}": { "schema": "Post", "description": "Feed posts" }
+  }
+}
